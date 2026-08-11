@@ -77,8 +77,8 @@ exports.config = {
         'appium:automationName': 'UiAutomator2',
        
         //Andorid Phone
-        'appium:deviceName': 'RZ8RC0SNT0T',
-        'appium:udid': 'RZ8RC0SNT0T',
+        'appium:deviceName': 'ZF6224J29T',
+        'appium:udid': 'ZF6224J29T',
  
         //Android Emulator in GitHub
         'appium:deviceName': 'Android Emulator',
