@@ -19,12 +19,13 @@ jobs:
           Write-Host "RUNNER_TEMP=$env:RUNNER_TEMP"
           Write-Host "RUNNER_TOOL_CACHE=$env:RUNNER_TOOL_CACHE"
           Get-PSDrive C
-          Get-Item "$env:RUNNER_WORKSPACE" -ErrorAction SilentlyContinue
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "22"
+      - name: Check Node.js
+        shell: powershell
+        run: |
+          node --version
+          npm --version
+          where.exe node
 
       - name: Install dependencies
         run: npm install
