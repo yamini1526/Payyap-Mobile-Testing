@@ -9,20 +9,41 @@ const { loginData,TakeawayData,branchData,splitPeopleData } = require('../Testda
 
 describe('Payyap Mobile', () => {
 
-    beforeEach(async () => {
+    // beforeEach(async () => {
 
-    await driver.terminateApp('ch.payyap.smartpos');
+    // await driver.terminateApp('ch.payyap.smartpos');
 
-    // await driver.execute('mobile: shell', {
-    //     command: 'pm',
-    //     args: ['clear', 'ch.payyap.smartpos']
+    // await driver.activateApp('ch.payyap.smartpos');
+
+    // await driver.pause(2000);
+
     // });
 
-    await driver.activateApp('ch.payyap.smartpos');
-
-    await driver.pause(2000);
-
+     beforeEach(async () => {
+        await driver.activateApp('ch.payyap.smartpos');
+        await driver.pause(2000);
     });
+
+    afterEach(async () => {
+        try {
+            console.log("Terminating Payyap app...");
+
+            await driver.terminateApp('ch.payyap.smartpos');
+
+            console.log("Clearing Payyap app data...");
+
+            await browser.execute('mobile: clearApp', {
+                appId: 'ch.payyap.smartpos'
+            });
+
+            console.log("Payyap app reset completed.");
+
+        } catch (error) {
+            console.log(`Failed to reset Payyap app: ${error.message}`);
+        }
+    });
+
+
 
     it('Create Split by People ', async function () {
 

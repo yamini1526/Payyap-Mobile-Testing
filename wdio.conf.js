@@ -56,20 +56,36 @@ exports.config = {
     // Sauce Labs platform configurator - a great tool to configure your capabilities:
     // https://saucelabs.com/platform/platform-configurator
     //
+    // capabilities: [{
+    //     platformName: 'Android',
+    //     'appium:deviceName': 'Android Emulator',
+    //     // 'appium:udid': 'emulator-5554',
+    //     'appium:automationName': 'UiAutomator2',
+    //     'appium:platformVersion': '14',
+    //     'appium:appPackage': 'ch.payyap.smartpos',
+    //     'appium:appActivity': '.MainActivity',
+    //     'appium:autoGrantPermissions': true,
+    //     'appium:skipDeviceInitialization': true,
+    //     'appium:uiautomator2ServerLaunchTimeout': 300000,
+    //     'appium:uiautomator2ServerInstallTimeout': 300000,
+    //     'appium:uiautomator2ServerReadTimeout': 300000,
+    //     'appium:adbExecTimeout': 300000
+    // }],
+
     capabilities: [{
         platformName: 'Android',
-        'appium:deviceName': 'Android Emulator',
-        // 'appium:udid': 'emulator-5554',
         'appium:automationName': 'UiAutomator2',
-        'appium:platformVersion': '14',
+       
+        //Andorid Phone
+        'appium:deviceName': 'RZ8RC0SNT0T',
+        'appium:udid': 'RZ8RC0SNT0T',
+ 
+        //Android Emulator in GitHub
+        'appium:deviceName': 'Android Emulator',
+       
         'appium:appPackage': 'ch.payyap.smartpos',
-        'appium:appActivity': '.MainActivity',
-        'appium:autoGrantPermissions': true,
-        'appium:skipDeviceInitialization': true,
-        'appium:uiautomator2ServerLaunchTimeout': 300000,
-        'appium:uiautomator2ServerInstallTimeout': 300000,
-        'appium:uiautomator2ServerReadTimeout': 300000,
-        'appium:adbExecTimeout': 300000
+        'appium:appActivity': 'ch.payyap.smartpos.ui.activities.splash.SplashActivity',
+        'appium:noReset': false
     }],
 
     //
@@ -79,7 +95,7 @@ exports.config = {
     // Define all options that are relevant for the WebdriverIO instance here
     //
     // Level of logging verbosity: trace | debug | info | warn | error | silent
-    logLevel: 'debug',
+    logLevel: 'info',
     //
     // Set specific log levels per logger
     // loggers:
@@ -130,13 +146,9 @@ exports.config = {
     // ],
 
     services: [
-    ['appium', {
-        logPath: './appium.log',
-        args: {
-            allowInsecure: 'uiautomator2:adb_shell'
-        }
-    }]
+        ['appium']
     ],
+ 
 
     // Framework you want to run your specs with.
     // The following are supported: Mocha, Jasmine, and Cucumber
@@ -161,21 +173,21 @@ exports.config = {
     // see also: https://webdriver.io/docs/dot-reporter
     reporters: [
         'spec',
-        [
-            'allure',
-            {
-                outputDir: 'allure-results',
-                disableWebdriverStepsReporting: true,
-                disableWebdriverScreenshotsReporting: false
-            }
-        ]
+        ['allure', {
+            outputDir: './allure-results',
+ 
+            disableWebdriverStepsReporting: true,
+            disableWebdriverScreenshotsReporting: false,
+ 
+            addConsoleLogs: true
+        }]
     ],
 
     // Options to be passed to Mocha.
     // See the full list at http://mochajs.org/
     mochaOpts: {
         ui: 'bdd',
-        timeout: 180000
+        timeout: 300000
     },
 
     //

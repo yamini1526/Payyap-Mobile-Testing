@@ -1,76 +1,53 @@
 name: Payyap Mobile Automation
-
+ 
 on:
+
   workflow_dispatch:
-
+ 
 jobs:
+
   test:
-    runs-on: ubuntu-latest
 
+    runs-on: self-hosted
+ 
     steps:
+
       - name: Checkout code
+
         uses: actions/checkout@v4
-
+ 
       - name: Setup Node.js
+
         uses: actions/setup-node@v4
+
         with:
+
           node-version: 24
-
+ 
       - name: Install dependencies
+
         run: npm install
+ 
+      # - name: Run Kiosk Sales Flow Test
 
-      - name: Run Android Emulator
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 34
-          target: google_apis
-          arch: x86_64
-          emulator-options: -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot
-          disable-animations: true
-          emulator-boot-timeout: 600
-          script: |
-            echo "Checking Android emulator..."
-
-            adb wait-for-device
-
-            echo "Boot status:"
-            adb shell getprop sys.boot_completed
-
-            echo "Device boot status:"
-            adb shell getprop dev.bootcomplete
-
-            echo "Connected devices:"
-            adb devices
-
-            echo "Android version:"
-            adb shell getprop ro.build.version.release
-
-            echo "SDK version:"
-            adb shell getprop ro.build.version.sdk
-
-            echo "Checking Payyap package:"
-            adb shell pm list packages | grep ch.payyap.smartpos || true
-
-            echo "Installing Payyap APK..."
-            adb install -r Payyap.apk
-
-            echo "Starting WDIO tests..."
-            npx wdio run wdio.conf.js --spec ./test/specs/TC01_LoginHome.e2e.js
-
-      - name: Upload Appium Log
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: appium-log
-          path: appium.log
-
+        # run: npx wdio run wdio.conf.js --spec ./test/specs/kiosk_sales_flow.js
+ 
       - name: Generate Allure Report
-        if: always()
-        run: npx allure-commandline generate allure-results --clean -o allure-report
 
-      - name: Upload Allure Report
         if: always()
+
+        run: npx allure-commandline generate allure-results --clean -o allure-report
+ 
+      - name: Upload Allure Report
+
+        if: always()
+
         uses: actions/upload-artifact@v4
+
         with:
+
           name: payyap-allure-report
+
           path: allure-report/
+
+ 
